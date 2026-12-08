@@ -51,6 +51,11 @@
       "source": "/contact.html",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/booking.html",
+      "destination": "/booking",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -89,6 +94,10 @@
     {
       "source": "/contact",
       "destination": "/contact.html"
+    },
+    {
+      "source": "/booking",
+      "destination": "/booking.html"
     }
   ],
   "headers": [
