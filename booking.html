@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Gokarna Trip | Discover Gokarna</title>
+  <meta name="description" content="Plan your Gokarna stay, transport and guided trips. Build a booking estimate and invoice with Discover Gokarna.">
+  <link rel="canonical" href="https://www.discovergokarna.com/booking">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+</head>
+<body class="subpage">
+  <header class="sub-hero booking-hero">
+    <nav class="site-nav">
+      <a class="brand" href="/" aria-label="Discover Gokarna home">
+        <img class="brand-logo" src="assets/logo.png" alt="Discover Gokarna" width="1774" height="887">
+        <span class="brand-text"><small>You bring yourself. We bring Gokarna to life.</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a><a href="/#about">About</a><a href="experiences">Experiences</a>
+        <a href="gallery">Gallery</a><a href="blogs">Blogs</a><a href="contact">Contact</a><a href="booking" aria-current="page">Booking</a>
+      </div>
+    </nav>
+    <div class="sub-hero-copy">
+      <p class="eyebrow">Your Gokarna getaway</p>
+      <h1>Build your trip, your way.</h1>
+      <p>Share your travel details, choose your stay and experiences, then get an itemised estimate to review.</p>
+    </div>
+  </header>
+
+  <main class="booking-main">
+    <form id="booking-form" class="booking-form">
+      <section class="booking-section">
+        <div class="section-heading"><p class="section-label">01 · Your details</p><h2>Who is travelling?</h2></div>
+        <div class="booking-fields">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label class="field-wide">Address<textarea name="address" autocomplete="street-address" rows="2" required></textarea></label>
+          <label>Check-in date<input name="checkin" type="date" required></label>
+          <label>Check-out date<input name="checkout" type="date" required></label>
+          <label>Number of tourists<input name="tourists" type="number" min="1" step="1" value="2" required></label>
+        </div>
+      </section>
+
+      <section class="booking-section">
+        <div class="section-heading"><p class="section-label">02 · Stay</p><h2>Choose your stay style</h2></div>
+        <p class="booking-hint">Stay is priced per room per night. All prices shown in your estimate are approximate and are not a final total; your final quote will be confirmed by Discover Gokarna.</p>
+        <div class="choice-grid stay-grid">
+          <label class="choice-card"><input type="radio" name="stay" value="Sea View" data-rate="3500" required><span class="choice-title">Sea view</span></label>
+          <label class="choice-card"><input type="radio" name="stay" value="Cliff View" data-rate="4000"><span class="choice-title">Cliff view</span></label>
+          <label class="choice-card"><input type="radio" name="stay" value="Cottage Style" data-rate="3000"><span class="choice-title">Cottage style</span></label>
+          <label class="choice-card"><input type="radio" name="stay" value="Dorm Style" data-rate="2000"><span class="choice-title">Dorm style</span></label>
+        </div>
+      </section>
+
+      <section class="booking-section">
+        <div class="section-heading"><p class="section-label">03 · Getting around</p><h2>Add a two-wheeler</h2></div>
+        <div class="booking-addon">
+          <label class="check-row"><input id="scooter-toggle" type="checkbox" name="scooter"><span><strong>I'd like to rent a two-wheeler</strong><small>Choose how many days you need it</small></span></label>
+          <label id="scooter-days-field" class="compact-field" hidden>Rental days<input id="scooter-days" name="scooterDays" type="number" min="1" step="1" value="1" disabled></label>
+        </div>
+      </section>
+
+      <section class="booking-section">
+        <div class="section-heading"><p class="section-label">04 · Guided trips</p><h2>Where would you like to go?</h2></div>
+        <p class="booking-hint">Select any places you’re interested in. Guided trip pricing will be included in your approximate estimate.</p>
+        <div class="destination-grid">
+          <label class="check-row"><input type="checkbox" name="destination" value="Gokarna"><span><strong>Gokarna</strong><small>Local guided car trip</small></span></label>
+          <label class="check-row"><input type="checkbox" name="destination" value="Yana"><span><strong>Yana</strong><small>Outstation guided trip</small></span></label>
+          <label class="check-row"><input type="checkbox" name="destination" value="Vibhuti Falls"><span><strong>Vibhuti Falls</strong><small>Outstation guided trip</small></span></label>
+          <label class="check-row"><input type="checkbox" name="destination" value="Murdeshwara"><span><strong>Murdeshwara</strong><small>Outstation guided trip</small></span></label>
+          <label class="check-row"><input type="checkbox" name="destination" value="Honnavar"><span><strong>Honnavar</strong><small>Outstation guided trip</small></span></label>
+        </div>
+        <label class="check-row booking-activity"><input type="checkbox" name="activity" value="Water boating in Gokarna" data-rate="800"><span><strong>Water boating in Gokarna</strong><small>Per person · added to your estimate</small></span></label>
+        <label class="custom-places">Other places you’d like to visit<textarea name="customPlaces" rows="2" placeholder="Add any custom destinations or notes"></textarea><small>Custom destinations need a separate quote and are not included in the estimate below.</small></label>
+      </section>
+
+      <button class="button primary booking-submit" type="submit">Create my estimate</button>
+    </form>
+
+    <section id="invoice" class="invoice-card" aria-live="polite" aria-labelledby="invoice-title" hidden>
+      <div class="invoice-heading"><div><p class="section-label">Your trip estimate</p><h2 id="invoice-title">Booking invoice</h2></div><span class="invoice-mark">DG</span></div>
+      <div id="invoice-guest" class="invoice-guest"></div>
+      <div class="invoice-inclusions"><h3>Selected stay and activities</h3><ul id="invoice-activities"></ul></div>
+      <div class="invoice-total"><span>Estimated total</span><strong id="invoice-total"></strong></div>
+      <p class="invoice-per-person">Per person, per day <strong id="invoice-per-person"></strong></p>
+      <p class="invoice-note">All prices are approximate estimates and do not represent the final total. This is not a confirmed reservation. Custom destinations and any additional room requirements need confirmation from Discover Gokarna.</p>
+      <button class="button ghost invoice-print" type="button" onclick="window.print()">Print or save invoice</button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Discover Gokarna</p><a href="contact">Questions? Get in touch</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -18,6 +18,7 @@ const filesToCopy = [
   "gokarna-in-monsoon.html",
   "gokarna-trip-planning-guide.html",
   "contact.html",
+  "booking.html",
   "styles.css",
   "script.js",
   "sitemap.xml",

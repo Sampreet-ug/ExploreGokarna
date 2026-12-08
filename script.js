@@ -54,3 +54,100 @@ if (!prefersReducedMotion) {
   });
 }
 
+const bookingForm = document.querySelector("#booking-form");
+
+if (bookingForm) {
+  const checkin = bookingForm.elements.checkin;
+  const checkout = bookingForm.elements.checkout;
+  const scooterToggle = document.querySelector("#scooter-toggle");
+  const scooterDaysField = document.querySelector("#scooter-days-field");
+  const scooterDays = document.querySelector("#scooter-days");
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  checkin.min = localToday;
+  checkout.min = localToday;
+
+  checkin.addEventListener("change", () => {
+    checkout.min = checkin.value || localToday;
+    if (checkout.value && checkout.value <= checkin.value) checkout.value = "";
+  });
+  scooterToggle.addEventListener("change", () => {
+    scooterDaysField.hidden = !scooterToggle.checked;
+    scooterDays.disabled = !scooterToggle.checked;
+    scooterDays.required = scooterToggle.checked;
+  });
+
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!bookingForm.reportValidity()) return;
+
+    const formData = new FormData(bookingForm);
+    const arrive = new Date(`${formData.get("checkin")}T00:00:00`);
+    const depart = new Date(`${formData.get("checkout")}T00:00:00`);
+    const nights = Math.round((depart - arrive) / 86400000);
+    if (nights < 1) {
+      checkout.setCustomValidity("Check-out must be after check-in.");
+      checkout.reportValidity();
+      checkout.setCustomValidity("");
+      return;
+    }
+
+    const stay = bookingForm.querySelector('input[name="stay"]:checked');
+    const stayCost = Number(stay.dataset.rate) * nights;
+    const chosenPlaces = formData.getAll("destination");
+    const outstationPlaces = chosenPlaces.filter((place) => place !== "Gokarna");
+    let total = stayCost;
+    const selectedItems = [`${stay.value} stay · ${nights} night${nights === 1 ? "" : "s"}`];
+
+    if (scooterToggle.checked) {
+      total += Number(scooterDays.value) * 800;
+      selectedItems.push(`Two-wheeler rental · ${scooterDays.value} day${Number(scooterDays.value) === 1 ? "" : "s"}`);
+    }
+    if (chosenPlaces.includes("Gokarna")) {
+      total += 3500;
+      selectedItems.push("Guided car trip · Gokarna");
+    }
+    if (outstationPlaces.length) {
+      total += 4000;
+      selectedItems.push(`Guided car trip · ${outstationPlaces.join(", ")}`);
+    }
+    const boating = bookingForm.querySelector('input[name="activity"]:checked');
+    if (boating) {
+      total += Number(boating.dataset.rate) * Number(formData.get("tourists"));
+      selectedItems.push(`${boating.value} · ${formData.get("tourists")} tourist${Number(formData.get("tourists")) === 1 ? "" : "s"}`);
+    }
+    const customPlaces = formData.get("customPlaces").trim();
+    if (customPlaces) selectedItems.push(`Custom places requested · ${customPlaces} (quote pending)`);
+
+    const guest = document.querySelector("#invoice-guest");
+    guest.replaceChildren();
+    const guestName = document.createElement("strong");
+    guestName.textContent = formData.get("name");
+    guest.append(guestName);
+    const summary = document.createElement("span");
+    summary.textContent = `${formData.get("tourists")} tourist${Number(formData.get("tourists")) === 1 ? "" : "s"} · ${arrive.toLocaleDateString("en-IN")} – ${depart.toLocaleDateString("en-IN")}`;
+    guest.append(summary);
+    const contacts = document.createElement("span");
+    contacts.textContent = `${formData.get("phone")} · ${formData.get("email")}`;
+    guest.append(contacts);
+    const address = document.createElement("span");
+    address.textContent = formData.get("address");
+    guest.append(address);
+
+    const activitiesList = document.querySelector("#invoice-activities");
+    activitiesList.replaceChildren();
+    for (const item of selectedItems) {
+      const listItem = document.createElement("li");
+      listItem.textContent = item;
+      activitiesList.append(listItem);
+    }
+
+    document.querySelector("#invoice-total").textContent = `₹${total.toLocaleString("en-IN")}`;
+    const perPersonPerDay = total / (Number(formData.get("tourists")) * nights);
+    document.querySelector("#invoice-per-person").textContent = `₹${perPersonPerDay.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+    const invoice = document.querySelector("#invoice");
+    invoice.hidden = false;
+    invoice.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
