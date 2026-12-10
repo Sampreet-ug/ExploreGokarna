@@ -48,7 +48,7 @@
 
       <section class="booking-section">
         <div class="section-heading"><p class="section-label">02 · Stay</p><h2>Choose your stay style</h2></div>
-        <p class="booking-hint">Stay is priced per room per night. All prices shown in your estimate are approximate and are not a final total; your final quote will be confirmed by Discover Gokarna.</p>
+        <p class="booking-hint">Each room accommodates up to two people, so the estimate includes one room per two tourists (rounded up) for each night. All prices shown in your estimate are approximate and are not a final total; your final quote will be confirmed by Discover Gokarna.</p>
         <div class="choice-grid stay-grid">
           <label class="choice-card"><input type="radio" name="stay" value="Sea View" data-rate="3500" required><span class="choice-title">Sea view</span></label>
           <label class="choice-card"><input type="radio" name="stay" value="Cliff View" data-rate="4000"><span class="choice-title">Cliff view</span></label>
@@ -61,8 +61,9 @@
         <div class="section-heading"><p class="section-label">03 · Getting around</p><h2>Add a two-wheeler</h2></div>
         <div class="booking-addon">
           <label class="check-row"><input id="scooter-toggle" type="checkbox" name="scooter"><span><strong>I'd like to rent a two-wheeler</strong><small>Choose how many days you need it</small></span></label>
-          <label id="scooter-days-field" class="compact-field" hidden>Rental days<input id="scooter-days" name="scooterDays" type="number" min="1" step="1" value="1" disabled></label>
+          <label id="scooter-days-field" class="compact-field">Rental days<input id="scooter-days" name="scooterDays" type="number" min="1" step="1" value="1" disabled aria-describedby="scooter-rental-note"></label>
         </div>
+        <p id="scooter-rental-note" class="booking-hint">Select the rental option to enter the number of days.</p>
       </section>
 
       <section class="booking-section">

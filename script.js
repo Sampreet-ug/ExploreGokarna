@@ -60,7 +60,6 @@ if (bookingForm) {
   const checkin = bookingForm.elements.checkin;
   const checkout = bookingForm.elements.checkout;
   const scooterToggle = document.querySelector("#scooter-toggle");
-  const scooterDaysField = document.querySelector("#scooter-days-field");
   const scooterDays = document.querySelector("#scooter-days");
   const today = new Date();
   const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -72,7 +71,6 @@ if (bookingForm) {
     if (checkout.value && checkout.value <= checkin.value) checkout.value = "";
   });
   scooterToggle.addEventListener("change", () => {
-    scooterDaysField.hidden = !scooterToggle.checked;
     scooterDays.disabled = !scooterToggle.checked;
     scooterDays.required = scooterToggle.checked;
   });
@@ -93,11 +91,13 @@ if (bookingForm) {
     }
 
     const stay = bookingForm.querySelector('input[name="stay"]:checked');
-    const stayCost = Number(stay.dataset.rate) * nights;
+    const tourists = Number(formData.get("tourists"));
+    const roomCount = Math.ceil(tourists / 2);
+    const stayCost = Number(stay.dataset.rate) * nights * roomCount;
     const chosenPlaces = formData.getAll("destination");
     const outstationPlaces = chosenPlaces.filter((place) => place !== "Gokarna");
     let total = stayCost;
-    const selectedItems = [`${stay.value} stay · ${nights} night${nights === 1 ? "" : "s"}`];
+    const selectedItems = [`${stay.value} stay · ${roomCount} room${roomCount === 1 ? "" : "s"} for ${tourists} tourist${tourists === 1 ? "" : "s"} · ${nights} night${nights === 1 ? "" : "s"}`];
 
     if (scooterToggle.checked) {
       total += Number(scooterDays.value) * 800;
