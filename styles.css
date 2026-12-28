@@ -14,6 +14,22 @@
   --radius: 8px;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101a18;
+  --surface: #182522;
+  --surface-soft: #202f2a;
+  --ink: #e5eee9;
+  --muted: #afc0b8;
+  --faint: #91a59b;
+  --line: rgba(220, 239, 230, 0.16);
+  --green: #55b795;
+  --green-dark: #a5dec5;
+  --amber: #e3b56b;
+  --clay: #e48b79;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -81,6 +97,27 @@ body {
   font: 700 0.84rem "DM Sans", sans-serif;
   cursor: pointer;
 }
+
+.theme-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 70px;
+  z-index: 31;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(19, 36, 33, 0.94);
+  box-shadow: 0 8px 24px rgba(19, 36, 33, 0.22);
+  font: 700 0.84rem "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible { background: #30433d; }
+
+.theme-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .snowfall-toggle:hover,
 .snowfall-toggle:focus-visible {
@@ -1263,7 +1300,7 @@ a {
 .booking-fields .field-wide { grid-column: 1 / -1; }
 .booking-fields input, .booking-fields textarea, .custom-places textarea, .compact-field input {
   width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--line);
-  border-radius: 8px; background: #fff; color: var(--ink); font: 400 .98rem "DM Sans", sans-serif;
+  border-radius: 8px; background: var(--surface); color: var(--ink); font: 400 .98rem "DM Sans", sans-serif;
 }
 .booking-fields textarea, .custom-places textarea { resize: vertical; }
 .booking-fields input:focus, .booking-fields textarea:focus, .custom-places textarea:focus, .compact-field input:focus {
@@ -1272,7 +1309,7 @@ a {
 .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .choice-card, .check-row {
   display: flex; align-items: flex-start; gap: 11px; padding: 15px;
-  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
 }
 .choice-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 5px 10px; cursor: pointer; }
 .choice-card input { grid-row: span 2; accent-color: var(--green); }
@@ -1328,3 +1365,18 @@ a {
   .booking-main { display: block; width: 100%; padding: 0; }
   .invoice-card { display: block !important; position: static; box-shadow: none; border: 0; }
 }
+
+/* Keep high contrast surfaces legible when the shared theme is dark. */
+:root[data-theme="dark"] .hero-card { background: rgba(24, 37, 34, 0.96); }
+:root[data-theme="dark"] .article-toc a,
+:root[data-theme="dark"] .email-link { background: var(--surface); }
+:root[data-theme="dark"] .button.primary,
+:root[data-theme="dark"] .tier-button { background: #0f6e56; }
+:root[data-theme="dark"] .button.primary:hover,
+:root[data-theme="dark"] .button.primary:focus-visible,
+:root[data-theme="dark"] .tier-button:hover,
+:root[data-theme="dark"] .tier-button:focus-visible { background: #094537; }
+:root[data-theme="dark"] .newsletter-band,
+:root[data-theme="dark"] .invoice-mark { background: #094537; }
+:root[data-theme="dark"] .snowfall-toggle { bottom: 18px; }
+:root[data-theme="dark"] .theme-toggle { bottom: 70px; }

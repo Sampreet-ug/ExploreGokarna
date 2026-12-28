@@ -44,6 +44,26 @@ snowToggle.addEventListener("click", () => {
   setSnowfallEnabled(snowToggle.getAttribute("aria-pressed") !== "true", true);
 });
 
+const themePreferenceKey = "exploregokarna-theme";
+const darkModeEnabled = localStorage.getItem(themePreferenceKey) === "dark";
+const themeToggle = document.createElement("button");
+themeToggle.className = "theme-toggle";
+themeToggle.type = "button";
+document.body.append(themeToggle);
+
+function setDarkModeEnabled(enabled, savePreference = false) {
+  document.documentElement.dataset.theme = enabled ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(enabled));
+  themeToggle.textContent = enabled ? "☀ Light mode" : "◐ Dark mode";
+  themeToggle.setAttribute("aria-label", `${enabled ? "Dark" : "Light"} mode enabled. Activate to switch to ${enabled ? "light" : "dark"} mode.`);
+  if (savePreference) localStorage.setItem(themePreferenceKey, enabled ? "dark" : "light");
+}
+
+setDarkModeEnabled(darkModeEnabled);
+themeToggle.addEventListener("click", () => {
+  setDarkModeEnabled(themeToggle.getAttribute("aria-pressed") !== "true", true);
+});
+
 const whatsappMessages = {
   "trip-intake": `Hi Discover Gokarna, I want help planning a Gokarna trip.
 
