@@ -29,6 +29,73 @@ body {
   background: var(--bg);
 }
 
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.snowfall.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.snowfall-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.55);
+  opacity: 0.78;
+}
+
+.snowfall.is-active .snowfall-flake {
+  animation: snowfall-drift var(--duration) var(--delay) linear infinite;
+}
+
+@keyframes snowfall-drift {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--drift), 105vh, 0); }
+}
+
+.snowfall-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 31;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(9, 69, 55, 0.92);
+  box-shadow: 0 8px 24px rgba(19, 36, 33, 0.22);
+  font: 700 0.84rem "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.snowfall-toggle:hover,
+.snowfall-toggle:focus-visible {
+  background: #0f6e56;
+}
+
+.snowfall-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall.is-active .snowfall-flake { animation-duration: 24s; }
+}
+
 img {
   display: block;
   width: 100%;

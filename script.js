@@ -1,6 +1,49 @@
 const appConfig = window.DISCOVER_GOKARNA_CONFIG || {};
 const contactPhone = String(appConfig.contactPhone || "").replace(/\D/g, "");
 
+// Seasonal snowfall is enabled by default in December. Visitors can override
+// that default, and their choice is remembered across pages and visits.
+const snowPreferenceKey = "exploregokarna-snowfall";
+const savedSnowPreference = localStorage.getItem(snowPreferenceKey);
+const snowfallEnabled = savedSnowPreference === null
+  ? new Date().getMonth() === 11
+  : savedSnowPreference === "on";
+const snowLayer = document.createElement("div");
+snowLayer.className = "snowfall";
+snowLayer.setAttribute("aria-hidden", "true");
+const snowflakes = document.createDocumentFragment();
+for (let i = 0; i < 42; i += 1) {
+  const flake = document.createElement("span");
+  flake.className = "snowfall-flake";
+  flake.style.setProperty("--x", `${(i * 37 + 11) % 100}%`);
+  flake.style.setProperty("--size", `${3 + (i % 4)}px`);
+  flake.style.setProperty("--duration", `${9 + (i % 10)}s`);
+  flake.style.setProperty("--delay", `${-(i % 19)}s`);
+  flake.style.setProperty("--drift", `${((i * 17) % 90) - 45}px`);
+  snowflakes.append(flake);
+}
+snowLayer.append(snowflakes);
+document.body.append(snowLayer);
+
+const snowToggle = document.createElement("button");
+snowToggle.className = "snowfall-toggle";
+snowToggle.type = "button";
+snowToggle.setAttribute("aria-pressed", String(snowfallEnabled));
+document.body.append(snowToggle);
+
+function setSnowfallEnabled(enabled, savePreference = false) {
+  snowLayer.classList.toggle("is-active", enabled);
+  snowToggle.setAttribute("aria-pressed", String(enabled));
+  snowToggle.textContent = enabled ? "❄ Snow on" : "❄ Snow off";
+  snowToggle.setAttribute("aria-label", `Snowfall ${enabled ? "on" : "off"}. Activate to turn ${enabled ? "off" : "on"}.`);
+  if (savePreference) localStorage.setItem(snowPreferenceKey, enabled ? "on" : "off");
+}
+
+setSnowfallEnabled(snowfallEnabled);
+snowToggle.addEventListener("click", () => {
+  setSnowfallEnabled(snowToggle.getAttribute("aria-pressed") !== "true", true);
+});
+
 const whatsappMessages = {
   "trip-intake": `Hi Discover Gokarna, I want help planning a Gokarna trip.
 
